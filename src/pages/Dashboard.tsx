@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Header } from '../components/layout/Header';
 import { StatCard } from '../components/stats/StatCard';
 import { WeeklyChart } from '../components/stats/WeeklyChart';

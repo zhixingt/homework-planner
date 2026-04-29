@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTask } from '../../context/TaskContext';
 
 export function Header() {

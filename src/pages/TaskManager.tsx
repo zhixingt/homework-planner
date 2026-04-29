@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Header } from '../components/layout/Header';
 import { TaskList } from '../components/tasks/TaskList';
 import { TaskModal } from '../components/tasks/TaskModal';
 import { Button } from '../components/ui/Button';
 import { useTask } from '../context/TaskContext';
 import { Plus } from 'lucide-react';
-import { Task, Subject } from '../types';
+import { Task } from '../types';
 
 type TabType = 'today' | 'week' | 'all';
 

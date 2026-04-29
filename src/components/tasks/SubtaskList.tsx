@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { SubtaskItem } from './SubtaskItem';
 import { Subtask } from '../../types';
 import { Input } from '../ui/Input';
@@ -14,7 +14,6 @@ interface SubtaskListProps {
 
 export function SubtaskList({
   subtasks,
-  taskId,
   onAddSubtask,
   onToggleSubtask,
   onDeleteSubtask,

@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { TaskProvider } from './context/TaskContext';
 import { Dashboard } from './pages/Dashboard';

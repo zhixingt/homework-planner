@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import { Modal } from '../ui/Modal';
 import { Input } from '../ui/Input';
 import { Select } from '../ui/Select';
 import { Button } from '../ui/Button';
-import { Task, Subject, Priority, SUBJECT_LABELS, PRIORITY_LABELS } from '../../types';
+import { Task, Subject, Priority, Subtask, SUBJECT_LABELS, PRIORITY_LABELS } from '../../types';
 import { format } from 'date-fns';
 
 interface TaskModalProps {
@@ -13,11 +13,17 @@ interface TaskModalProps {
   task?: Task;
 }
 
-const defaultTask = {
+const defaultTask: {
+  title: string;
+  subject: Subject;
+  deadline: string;
+  priority: Priority;
+  subtasks: Subtask[];
+} = {
   title: '',
-  subject: 'other' as Subject,
+  subject: 'other',
   deadline: format(new Date(), "yyyy-MM-dd'T'HH:mm"),
-  priority: 'medium' as Priority,
+  priority: 'medium',
   subtasks: [],
 };
 
@@ -40,7 +46,7 @@ export function TaskModal({ isOpen, onClose, onSave, task }: TaskModalProps) {
     setErrors({});
   }, [task, isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
 
     if (!formData.title.trim()) {

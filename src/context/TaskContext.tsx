@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useReducer, useEffect, ReactNode } from 'react';
-import { Task, Subtask, AppData, User } from '../types';
+import { createContext, useContext, useReducer, useEffect, ReactNode } from 'react';
+import { Task, Subtask, AppData, User, TaskStatus } from '../types';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { isToday, isThisWeek, isThisMonth, parseISO, startOfDay, differenceInDays } from 'date-fns';
 
@@ -48,9 +48,10 @@ function taskReducer(state: TaskState, action: TaskAction): TaskState {
       const tasks = state.tasks.map(t => {
         if (t.id !== action.payload) return t;
         const isCompleting = t.status === 'pending';
+        const newStatus: TaskStatus = isCompleting ? 'completed' : 'pending';
         return {
           ...t,
-          status: isCompleting ? 'completed' : 'pending',
+          status: newStatus,
           completedAt: isCompleting ? new Date().toISOString() : null,
           subtasks: t.subtasks.map(st => ({ ...st, completed: isCompleting })),
         };
@@ -100,10 +101,11 @@ function taskReducer(state: TaskState, action: TaskAction): TaskState {
           st.id === action.payload.subtaskId ? { ...st, completed: !st.completed } : st
         );
         const allSubtasksDone = subtasks.length > 0 && subtasks.every(st => st.completed);
+        const newStatus: TaskStatus = allSubtasksDone ? 'completed' : 'pending';
         return {
           ...t,
           subtasks,
-          status: allSubtasksDone ? 'completed' : 'pending',
+          status: newStatus,
           completedAt: allSubtasksDone ? new Date().toISOString() : null,
         };
       });

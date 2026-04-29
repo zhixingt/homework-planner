@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Task, SUBJECT_LABELS, PRIORITY_LABELS } from '../../types';
 import { SubtaskList } from './SubtaskList';
 import { format, parseISO } from 'date-fns';

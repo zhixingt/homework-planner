@@ -1,4 +1,4 @@
-import React, { SelectHTMLAttributes } from 'react';
+import { SelectHTMLAttributes } from 'react';
 
 interface SelectOption {
   value: string;
