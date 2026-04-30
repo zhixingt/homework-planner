@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test & Debug
+*.cjs
+debug-snapshot.md
+test-*.cjs
+
+# Screenshots
+test-screenshots/
+*.png
+*.jpg
+
+# Preview files
+preview-*.html
+preview-*.png
+product-images/
+
+# Agent & Plugin files
+.agents/
+.claude/
+.playwright-mcp/
+.trae/
+skills/
+skills-lock.json
