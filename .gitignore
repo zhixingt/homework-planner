@@ -42,3 +42,15 @@ product-images/
 .trae/
 skills/
 skills-lock.json
+
+# Lock files (use npm install to regenerate)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Dev server
+server.js
+
+# Documentation
+*.md
+!README.md
