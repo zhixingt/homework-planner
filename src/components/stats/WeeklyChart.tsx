@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import * as echarts from 'echarts';
 import { useTask } from '../../context/TaskContext';
 import { parseISO, startOfWeek, addDays, format } from 'date-fns';
@@ -7,6 +7,10 @@ export function WeeklyChart() {
   const chartRef = useRef<HTMLDivElement>(null);
   const chartInstance = useRef<echarts.ECharts | null>(null);
   const { state } = useTask();
+
+  const handleResize = useCallback(() => {
+    chartInstance.current?.resize();
+  }, []);
 
   useEffect(() => {
     if (!chartRef.current) return;
@@ -80,14 +84,13 @@ export function WeeklyChart() {
 
     chartInstance.current.setOption(option);
 
-    const handleResize = () => chartInstance.current?.resize();
     window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('resize', handleResize);
       chartInstance.current?.dispose();
     };
-  }, [state.tasks]);
+  }, [state.tasks, handleResize]);
 
   return <div ref={chartRef} className="w-full h-48" />;
 }
